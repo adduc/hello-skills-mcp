@@ -1,0 +1,16 @@
+[package]
+name = "hello-skills-mcp"
+version = "0.1.0"
+edition = "2024"
+description = "Sample Streamable HTTP MCP server (rmcp) serving a skill via the SEP-2640 Skills extension"
+license = "MIT"
+
+[dependencies]
+rmcp = { version = "3", features = ["server", "skills-fs", "transport-streamable-http-server"] }
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+tokio = { version = "1", features = ["full"] }
+serde_json = "1"
+anyhow = "1"
+
+[dev-dependencies]
+sha2 = "0.10"
